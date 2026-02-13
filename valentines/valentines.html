@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Eternal Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fff0f3;
+            --book-red: #b71c1c;
+            --book-gold: #cfb53b;
+            --paper-ivory: #fdfaf0;
+            /* Default Large Dimensions */
+            --width: 500px; 
+            --height: 700px;
+        }
+
+        /* Mobile Adjustments (iPhone 13 / Smartphones) */
+        @media screen and (max-width: 600px) {
+            :root {
+                --width: 340px; 
+                --height: 500px;
+            }
+            p { font-size: 0.9rem !important; line-height: 1.4 !important; }
+            h1 { font-size: 2.5rem !important; }
+            h2 { font-size: 1.8rem !important; }
+            .photo-frame { height: 280px !important; }
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            font-family: 'Playfair Display', serif;
+            touch-action: manipulation; /* Improves mobile tapping */
+        }
+
+        .hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .heart { position: absolute; color: #ff8fa3; animation: fall linear infinite; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+
+        /* Centering the book properly */
+        .book-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .book {
+            position: relative;
+            width: var(--width);
+            height: var(--height);
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+            /* Slightly shift to center visual weight */
+            margin-left: 0; 
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent; /* Removes blue flash on iPhone tap */
+        }
+
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden; /* Safari Fix */
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: inset 4px 0 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; /* Keeps text inside */
+        }
+
+        .front {
+            background: linear-gradient(to right, #ffffff 0%, var(--paper-ivory) 100%);
+            border-radius: 0 15px 15px 0;
+            z-index: 2;
+        }
+
+        .back {
+            background: linear-gradient(to left, #ffffff 0%, var(--paper-ivory) 100%);
+            transform: rotateY(-180deg);
+            border-radius: 15px 0 0 15px;
+            z-index: 1;
+        }
+
+        .cover-front {
+            background: var(--book-red) !important;
+            color: var(--book-gold);
+            border: 8px double var(--book-gold);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; margin: 0; }
+        h2 { font-family: 'Dancing Script', cursive; color: var(--book-red); font-size: 2.2rem; margin-bottom: 5px; }
+        p { font-size: 1rem; line-height: 1.6; color: #333; margin: 5px 0; }
+        
+        .photo-frame {
+            width: 100%;
+            height: 400px;
+            background: #eee;
+            border: 8px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            object-fit: cover;
+            margin: 5px 0;
+        }
+
+        .flipped { transform: rotateY(-180deg); }
+
+        video {
+            width: 100%;
+            border-radius: 8px;
+            background: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hearts" id="hearts-container"></div>
+
+<div class="book-wrapper">
+    <div class="book" id="book">
+        
+        <div class="page" id="p1" style="z-index: 10;" onclick="toggleFlip(1)">
+            <div class="front cover-front">
+                <h1>For Sofia</h1>
+                <p style="color: white;">From: Liam</p>
+                <div style="font-size: 4rem;">🌹</div>
+                <p style="color: var(--book-gold); font-size: 0.8rem;">(Tap to open)</p>
+            </div>
+            <div class="back">
+                <h2>Dear Sofia</h2>
+                <p>It was pathetic of me to not ask you to be my valentine this year and I am very disappointed in myself for that. Every day I see couples walking around, flowers and gifts everywhere, it always remind me of how disappointed I am in myself for not asking you to be my valentine this year.</p>
+                <p>Kaya I made this scrapbook because I wanted to make this and give this to you as a gift.</p>
+            </div>
+        </div>
+
+        <div class="page" id="p2" style="z-index: 9;" onclick="toggleFlip(2)">
+            <div class="front">
+                <h2>About me</h2>
+                <p>It's been hard for me recently to focus because of our recent argument. Every second I think: why did I act like this? I realized I haven't been open with my thoughts and feelings... from now on, I will be more open with you.</p>
+                <p>I will always put 100% effort to treat you better and make you happy.</p>
+            </div>
+            <div class="back">
+                <h2>About You</h2>
+                <p>What I love about you is that you're direct and open. You're the best person that I have ever met in my entire life, 'di ko alam kung saan pupunta buhay ko kung wala ka.</p>
+                <p>I love you, Sofia, with all of my being.</p>
+            </div>
+        </div>
+
+        <div class="page" id="p3" style="z-index: 8;" onclick="toggleFlip(3)">
+            <div class="front">
+                <h2>WNCAA</h2>
+                <img src="eta.jpeg" class="photo-frame" alt="Sofia Dancing">
+                <p>Very proud of my dancerist!</p>
+            </div>
+            <div class="back">
+                <h2>Christmas Splurge</h2>
+                <img src="chrismsms_splurge.jpeg" class="photo-frame" alt="Our Splurge">
+                <p>Our very first splurge together!</p>
+            </div>
+        </div>
+
+        <div class="page" id="p4" style="z-index: 7;" onclick="toggleFlip(4)">
+            <div class="front">
+                <h2>Commute</h2>
+                <img src="commute_sa_etivac.jpeg" class="photo-frame" alt="Commute">
+                <p>Commuting sa etivac for my dad's birthday.</p>
+            </div>
+            <div class="back">
+                <h2>First Anniversary</h2>
+                <img src="1st_anniv.jpg" class="photo-frame" alt="First Anniversary">
+                <p>Our very first anniversary sa DTF.</p>
+            </div>
+        </div>
+
+        <div class="page" id="p5" style="z-index: 6;" onclick="toggleFlip(5)">
+            <div class="front">
+                <h2>First Hangout</h2>
+                <img src="first_hangout.jpeg" class="photo-frame" alt="First Hangout">
+                <p>Very first hangout sa UPTC</p>
+            </div>
+            <div class="back">
+                <h2>First Time Met</h2>
+                <img src="first_met.jpeg" class="photo-frame" alt="First Met">
+                <p>The first time we met sa Swig</p>
+            </div>
+        </div>
+
+        <div class="page" id="p6" style="z-index: 5;" onclick="toggleFlip(6)">
+            <div class="front">
+                <h2>Surprise!</h2>
+                <video width=500px height=80% controls playsinline webkit-playsinline>
+                    <source src="surprise.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p style="text-align: center; margin-top: 10px;">I wanted to. Okay?</p>
+            </div>
+            <div class="back cover-front">
+                <h1>Happy Valentine's Day!</h1>
+                <h2 style="color: var(--book-gold);">I Love You.</h2>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function toggleFlip(pageNum) {
+        const page = document.getElementById('p' + pageNum);
+        if (page.classList.contains('flipped')) {
+            page.classList.remove('flipped');
+            setTimeout(() => {
+                page.style.zIndex = 11 - pageNum; 
+            }, 500);
+        } else {
+            page.classList.add('flipped');
+            page.style.zIndex = 10 + pageNum;
+        }
+    }
+
+    const container = document.getElementById('hearts-container');
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        heart.style.opacity = Math.random();
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
